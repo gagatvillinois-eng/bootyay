@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds the Jelly OS ISO with Debian live-build. Run inside the container.
+# Builds the Jelly OS ISO with Debian live-build.
 set -e
-cd /build
+cd "$(dirname "$0")"          # works on a CI runner and in a container
 lb clean --purge || true
 
 lb config \
@@ -17,10 +17,9 @@ lb config \
   --iso-application "Jelly OS" \
   --iso-volume "JELLYOS"
 
-# our package lists / hooks / includes already live under config/
-echo "== building (this takes a while and needs internet) =="
+echo "== building (takes a while, needs internet) =="
 lb build
 
-mkdir -p /build/out
+mkdir -p out
 ISO=$(ls *.iso 2>/dev/null | head -1)
-if [ -n "$ISO" ]; then cp "$ISO" /build/out/jellyos.iso && echo "DONE -> out/jellyos.iso"; else echo "BUILD FAILED: no .iso produced"; exit 1; fi
+if [ -n "$ISO" ]; then cp "$ISO" out/jellyos.iso && echo "DONE -> out/jellyos.iso"; else echo "BUILD FAILED: no .iso produced"; exit 1; fi

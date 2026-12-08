@@ -9,7 +9,7 @@ default_border none
 font pango:DejaVu Sans 11
 
 # launch Jellyfin Media Player fullscreen on boot
-exec jellyfinmediaplayer
+exec sh -c "command -v jellyfinmediaplayer >/dev/null 2>&1 && exec jellyfinmediaplayer || exec foot"
 for_window [app_id="com.github.iwalton3.jellyfin-media-player"] fullscreen enable
 for_window [app_id="jellyfinmediaplayer"] fullscreen enable
 for_window [class="Jellyfin Media Player"] fullscreen enable
