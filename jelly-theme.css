@@ -1,0 +1,61 @@
+/* ===== Jelly — Frutiger Aero theme for Jellyfin =====
+   Paste into: Jellyfin Dashboard -> General -> Custom CSS.
+   Applies the Jelly glass look to every client, including Jelly OS. */
+
+:root{
+  --jelly-accent:#1EC8B0;
+  --jelly-accent2:#2E8BE6;
+  --jelly-glass:rgba(255,255,255,.14);
+  --jelly-glass-border:rgba(255,255,255,.45);
+}
+
+/* Aero sky wallpaper behind everything */
+.backgroundContainer, .backdropContainer{
+  background:linear-gradient(160deg,#9fd8ff 0%,#cfeafe 30%,#f3e9d6 70%,#ffd9a8 100%)!important;
+}
+.skinBody, html{ background:transparent!important; }
+
+/* frosted glass cards */
+.card .cardBox, .paperList, .listItem, .detailSticky, .formDialogHeader,
+.dialog, .focuscontainer, .verticalSection .itemsContainer .card .cardBox{
+  background:var(--jelly-glass)!important;
+  backdrop-filter:blur(14px) saturate(1.3);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid var(--jelly-glass-border)!important;
+  border-radius:16px!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+.cardImageContainer, .cardPadder, .cardImage{ border-radius:14px!important; }
+
+/* glossy header bar */
+.skinHeader{
+  background:linear-gradient(180deg,rgba(46,139,230,.55),rgba(30,200,176,.35))!important;
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.4)!important;
+}
+
+/* glossy buttons + accent */
+.button-submit, .raised.button-submit, .emby-button.button-submit, .fab,
+.btnActive, .checkedIcon{
+  background:linear-gradient(180deg,var(--jelly-accent),var(--jelly-accent2))!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 8px rgba(0,0,0,.2)!important;
+  color:#fff!important;
+}
+.emby-button:hover{ filter:brightness(1.08); }
+
+/* nav drawer glass */
+.mainDrawer, .navMenuOption, .emby-drawer{
+  background:rgba(10,30,45,.45)!important;
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.navMenuOption.navMenuOption-selected{ background:rgba(30,200,176,.35)!important; border-radius:10px; }
+
+/* progress bars = Jelly green */
+.itemProgressBarForeground{ background:var(--jelly-accent)!important; }
+
+/* rounded inputs */
+.emby-input, .emby-select, .emby-textarea{
+  border-radius:10px!important; border:1.5px solid rgba(255,255,255,.5)!important;
+  background:rgba(255,255,255,.75)!important;
+}

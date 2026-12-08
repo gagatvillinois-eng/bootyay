@@ -1,0 +1,25 @@
+# compositor / kiosk
+sway
+foot
+# networking + menus
+network-manager
+blueman
+bluez
+# wifi/bluetooth + gpu firmware (Dell: Intel/Realtek/Atheros/Broadcom)
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+# graphics
+mesa-vulkan-drivers
+libgl1-mesa-dri
+# audio
+pipewire
+pipewire-pulse
+wireplumber
+# fonts + utils
+fonts-dejavu
+curl
+ca-certificates

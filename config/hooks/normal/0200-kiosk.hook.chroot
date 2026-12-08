@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+# kiosk user (skel already holds .bash_profile + sway config)
+useradd -m -s /bin/bash jelly || true
+echo "jelly:jelly" | chpasswd
+for g in video input render audio netdev bluetooth; do adduser jelly "$g" 2>/dev/null || true; done
+
+# autologin jelly on tty1
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/override.conf <<OVR
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin jelly --noclear %I \$TERM
+OVR
+
+systemctl enable NetworkManager 2>/dev/null || true
+systemctl enable bluetooth 2>/dev/null || true
+systemctl set-default multi-user.target 2>/dev/null || true

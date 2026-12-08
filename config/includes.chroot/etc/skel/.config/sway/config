@@ -1,0 +1,33 @@
+### Jelly OS kiosk ###
+set $mod Mod4
+
+# deep Aero-teal background behind the app
+output * bg #06121c solid_color
+
+# no title bars, no gaps
+default_border none
+font pango:DejaVu Sans 11
+
+# launch Jellyfin Media Player fullscreen on boot
+exec jellyfinmediaplayer
+for_window [app_id="com.github.iwalton3.jellyfin-media-player"] fullscreen enable
+for_window [app_id="jellyfinmediaplayer"] fullscreen enable
+for_window [class="Jellyfin Media Player"] fullscreen enable
+for_window [title=".*Jellyfin.*"] fullscreen enable
+
+# floating settings windows
+for_window [app_id="nmtui"] floating enable, resize set 820 560
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="foot"] floating enable, resize set 900 600
+
+### menus ###
+# Wi-Fi menu
+bindsym $mod+w exec foot --app-id=nmtui -e nmtui
+# Bluetooth menu
+bindsym $mod+b exec blueman-manager
+# rescue terminal
+bindsym $mod+Return exec foot
+# relaunch the app if it ever closes
+bindsym $mod+j exec jellyfinmediaplayer
+# quit kiosk to a console (recovery)
+bindsym $mod+Shift+q exit
