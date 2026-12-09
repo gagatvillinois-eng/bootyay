@@ -15,6 +15,7 @@ lb config \
   --binary-images iso-hybrid \
   --bootloader grub-efi \
   --security false \
+  --apt-recommends true \
   --firmware-chroot false \
   --firmware-binary false \
   --archive-areas "main contrib non-free non-free-firmware" \

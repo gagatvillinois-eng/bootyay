@@ -23,3 +23,7 @@ wireplumber
 fonts-dejavu
 curl
 ca-certificates
+# explicit to satisfy glib-networking's dependency in minimal builds
+gsettings-desktop-schemas
+glib-networking
+dconf-gsettings-backend
