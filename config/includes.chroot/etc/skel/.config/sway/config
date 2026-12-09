@@ -24,7 +24,7 @@ for_window [app_id="foot"] floating enable, resize set 900 600
 # Wi-Fi menu
 bindsym $mod+w exec foot --app-id=nmtui -e nmtui
 # Bluetooth menu
-bindsym $mod+b exec blueman-manager
+bindsym $mod+b exec foot --app-id=bluetoothctl -e bluetoothctl
 # rescue terminal
 bindsym $mod+Return exec foot
 # relaunch the app if it ever closes

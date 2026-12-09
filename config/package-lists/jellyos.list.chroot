@@ -1,21 +1,16 @@
 # compositor / kiosk
 sway
 foot
-# networking + menus
+# networking + bluetooth  (text menus: nmtui for Wi-Fi, bluetoothctl for BT)
 network-manager
-blueman
 bluez
-# wifi/bluetooth + gpu firmware (Dell: Intel/Realtek/Atheros/Broadcom)
-firmware-linux
-firmware-linux-nonfree
+# Wi-Fi firmware for common Dell chips
 firmware-iwlwifi
 firmware-realtek
 firmware-atheros
 firmware-brcm80211
-# graphics
-mesa-vulkan-drivers
+# graphics (GL for the Jellyfin app) + audio
 libgl1-mesa-dri
-# audio
 pipewire
 pipewire-pulse
 wireplumber
@@ -23,7 +18,3 @@ wireplumber
 fonts-dejavu
 curl
 ca-certificates
-# explicit to satisfy glib-networking's dependency in minimal builds
-gsettings-desktop-schemas
-glib-networking
-dconf-gsettings-backend
