@@ -1,7 +1,8 @@
 #!/bin/bash
 # Builds the Jelly OS ISO with live-build. Debian mode + Debian mirrors.
-# Security repo disabled (this live-build emits the pre-Debian-11 security
-# suite name 'bookworm/updates', which 404s; bookworm uses 'bookworm-security').
+# Security repo off (suite-name 404). Firmware auto-detection off (it fetches a
+# Contents index from the wrong path on bookworm -> 404); firmware is instead
+# installed from the explicit package list.
 set -e
 cd "$(dirname "$0")"
 lb clean --purge || true
@@ -10,9 +11,12 @@ lb config \
   --mode debian \
   --distribution bookworm \
   --architectures amd64 \
+  --linux-flavours amd64 \
   --binary-images iso-hybrid \
   --bootloader grub-efi \
   --security false \
+  --firmware-chroot false \
+  --firmware-binary false \
   --archive-areas "main contrib non-free non-free-firmware" \
   --mirror-bootstrap        http://deb.debian.org/debian/ \
   --parent-mirror-bootstrap http://deb.debian.org/debian/ \
