@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y live-build debootstrap debian-archive-keyring xorriso
+        run: sudo apt-get update && sudo apt-get install -y live-build debootstrap debian-archive-keyring xorriso syslinux-utils isolinux syslinux-common
       - name: Build the ISO
         run: sudo bash build.sh
       - name: Upload Jelly OS ISO

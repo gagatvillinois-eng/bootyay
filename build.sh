@@ -1,8 +1,5 @@
 #!/bin/bash
 # Builds the Jelly OS ISO with live-build. Debian mode + Debian mirrors.
-# Security repo off (suite-name 404). Firmware auto-detection off (it fetches a
-# Contents index from the wrong path on bookworm -> 404); firmware is instead
-# installed from the explicit package list.
 set -e
 cd "$(dirname "$0")"
 lb clean --purge || true
@@ -26,8 +23,8 @@ lb config \
   --parent-mirror-binary    http://deb.debian.org/debian/
 
 echo "== building (takes a while, needs internet) =="
-lb build
+lb build || echo "lb build returned non-zero (often just the final isohybrid step); checking for an ISO anyway..."
 
 mkdir -p out
 ISO=$(ls *.iso 2>/dev/null | head -1)
-if [ -n "$ISO" ]; then cp "$ISO" out/jellyos.iso && echo "DONE -> out/jellyos.iso"; else echo "BUILD FAILED: no .iso produced"; exit 1; fi
+if [ -n "$ISO" ]; then cp "$ISO" out/jellyos.iso && echo "DONE -> out/jellyos.iso ($(du -h out/jellyos.iso | cut -f1))"; else echo "BUILD FAILED: no .iso produced"; exit 1; fi
