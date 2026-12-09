@@ -1,21 +1,16 @@
 #!/bin/bash
-# Builds the Jelly OS ISO with Debian live-build.
+# Builds the Jelly OS ISO with live-build.
 set -e
-cd "$(dirname "$0")"          # works on a CI runner and in a container
+cd "$(dirname "$0")"
 lb clean --purge || true
 
+# Minimal, version-stable options. Firmware comes from the package list.
 lb config \
   --distribution bookworm \
   --architectures amd64 \
   --binary-images iso-hybrid \
-  --bootloaders grub-efi \
-  --debian-installer none \
-  --archive-areas "main contrib non-free non-free-firmware" \
-  --firmware-chroot true \
-  --firmware-binary true \
-  --memtest none \
-  --iso-application "Jelly OS" \
-  --iso-volume "JELLYOS"
+  --bootloader grub-efi \
+  --archive-areas "main contrib non-free non-free-firmware"
 
 echo "== building (takes a while, needs internet) =="
 lb build
